@@ -80,7 +80,7 @@ if GetClass() == MONK:
 if GetClass() == ROGUE:
   agi = GetAGI()
   if agi > 75 and GetLevel() > 23:
-    LevelScaler = GetLeve() - 20
+    LevelScaler = GetLevel() - 20
     if agi >= 100:
       LevelScaler = LevelScaler * 5
     elif agi >= 90:
