@@ -116,7 +116,7 @@ if GetClass() == ROGUE:
     tmp_bonus = LevelScaler / 4
     bonus = bonus + min(12, tmp_bonus)
 
-  if GetClass() == BEASTLORD:
+if GetClass() == BEASTLORD:
   agi = GetAGI()
   if agi > 75 and GetLevel() > 10:
     LevelScaler = GetLevel() - 6
