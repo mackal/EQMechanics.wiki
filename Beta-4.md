@@ -134,7 +134,7 @@ return max(bonus, 1)
 bonus = 0
 if skill == -1:
   item = GetItemPossession(SlotPrimary)
-  if item.IsValid() or item.GetItemClass() != ItemClassCommon:
+  if not item.IsValid() or item.GetItemClass() != ItemClassCommon:
     skill = SkillHandToHand
   else:
     skill = SkillUsed(item.GetItemType())
