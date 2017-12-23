@@ -151,7 +151,7 @@ else:
 if stat_bonus >= 75:
   bonus = bonus + ((2 * stat_bonus - 150) / 3)
 
-bonus = TotalEffect(SPA_Attack)
+bonus = bonus + TotalEffect(SPA_Attack)
 
 return max(bonus, 1)
 ```
