@@ -2,7 +2,7 @@ Note: throughout we will use EQEmu's definition of ItemType and ItemClass, which
 
 # Avoidance
 
-## defense agility bonus (call by the compute function)
+## defense agility bonus (called by the compute function)
 
 ```python
 if GetAGI() < 40: # penalty
