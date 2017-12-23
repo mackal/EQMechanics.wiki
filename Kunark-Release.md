@@ -1,7 +1,5 @@
 Note: throughout we will use EQEmu's definition of ItemType and ItemClass, which are of course opposite of MQ2!
 
-# CURRENTLY COPY OF BETA 4 FOR LAZINESS UPDATING
-
 # Avoidance
 
 ## defense agility bonus (called by the compute function)
@@ -13,11 +11,11 @@ if GetAGI() < 40: # penalty
 if GetAGI() <= 60:
   return 0
 
-if GetAGI() <= 79:
+if GetAGI() <= 74:
   bonus = 28 - (200 - GetAGI()) / 5
   return 2 * bonus / 3
 
-# so 80+
+# so 75+
 bonus = max(200 - GetAGI(), 0)
 if GetLevel() >= 40:
   bonus = 80 - bonus / 5
@@ -55,7 +53,9 @@ for slot in range(0, 21): # slots 0 - 20
   item = GetItemPossession(slot)
   if item.IsValid and item.GetItemClass() == ItemClassCommon:
     item_ac = item_ac + item.GetItemAC()
-bonus = 11 * item_ac / 10
+
+if not IsMage(): # silkies
+  bonus = 4 * item_ac / 3
 
 if IsClient() and bonus > 6 * GetLevel() + 25:
   bonus = 6 * GetLevel() + 25
@@ -81,8 +81,8 @@ if GetClass() == MONK:
 
 if GetClass() == ROGUE:
   agi = GetAGI()
-  if agi > 75 and GetLevel() > 23:
-    LevelScaler = GetLeve() - 20
+  if agi > 75 and GetLevel() > 29:
+    LevelScaler = GetLevel() - 26
     if agi >= 100:
       LevelScaler = LevelScaler * 5
     elif agi >= 90:
@@ -91,14 +91,24 @@ if GetClass() == ROGUE:
       LevelScaler = LevelScaler * 3
     elif agi >= 80:
       LevelScaler = LevelScaler * 2
-    bonus = bonus + LevelScaler / 4
+    tmp_bonus = LevelScaler / 4
+    bonus = bonus + min(12, tmp_bonus)
 
-bonus = GetSkill(SkillDefense) / 2 + bonus
+  if GetRace() == IKSAR:
+    bonus = bonus + min(35, max(10, GetLevel()) # level clamped to 10 and 35
+
+if IsMage():
+  bonus = bonus + GetSkill(SkillDefense) / 2
+else:
+  bonus = bonus + GetSkill(SkillDefense) / 3
 
 if GetAGI() > 70:
   bonus = bonus + GetAGI() / 20
 
-bonus = bonus + TotalEffect(SPA_AC) / 3 # TotalEffect in beta4 sums from buffs and worn effects
+if IsMage():
+  bonus = bonus + TotalEffect(SPA_AC) / 3 # TotalEffect in Kunark sums from buffs and worn effects
+else:
+  bonus = bonus + TotalEffect(SPA_AC) / 4 # TotalEffect in Kunark sums from buffs and worn effects
 
 if bonus < 0:
   bonus = 0
@@ -123,6 +133,8 @@ if IsClient():
   if drunk > 20.0:
     redux = min((110.0 - drunk) * 0.01, 1.0)
     bonus = int(bonus * redux)
+  elif IsBerserk():
+    bonus = bonus + (2 * GetLevel() / 5)
 
 return max(bonus, 1)
 ```
