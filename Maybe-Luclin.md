@@ -180,7 +180,7 @@ if IsClient():
     return bonus
 
   if IsWarrior(): # melee, not priest/casters
-    return (bonus - softcap)  / 12 + softcap
+    return (bonus - softcap) / 12 + softcap
 
   return softcap # hardcapped for everyone else
 
