@@ -115,7 +115,7 @@ return bonus
 # skill is the skill of the attack
 bonus = GetSkill(SkillOffense) + 7
 if IHaveSkill(skill):
-  bonus = bonus + GetSkill(SkillOffense)
+  bonus = bonus + GetSkill(skill)
 if IsClient():
   drunk = float(GetIntoxication() / 2)
   if drunk > 20.0:
